@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#18181b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Mi Tarjeta de Fidelización</title>
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/cliente.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- VISTA 1: ONBOARDING / REGISTRO RÁPIDO DEL CLIENTE -->
+      <section id="view-onboarding" class="surface-card">
+        <div class="brand-header" style="margin-bottom: 16px">
+          <div id="onboarding-logo" class="brand-logo">CF</div>
+          <div>
+            <h1 id="onboarding-business-name" class="title-lg">Cargando comercio...</h1>
+            <p id="onboarding-reward-text" class="text-muted">Programa de recompensas</p>
+          </div>
+        </div>
+
+        <p class="text-muted" style="margin-bottom: 16px">
+          Activa tu tarjeta digital gratis en segundos. Si ya tienes una, ingresa tu celular para recuperarla.
+        </p>
+
+        <form id="form-register-pass">
+          <div class="form-group">
+            <label for="input-full-name" class="form-label">Nombre y Apellido *</label>
+            <input
+              type="text"
+              id="input-full-name"
+              class="form-input"
+              placeholder="Ej. Laura Gómez"
+              required
+              minlength="2"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-phone" class="form-label">Número de Celular *</label>
+            <input
+              type="tel"
+              id="input-phone"
+              class="form-input"
+              placeholder="Ej. 3101234567"
+              required
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-email" class="form-label">Correo Electrónico (Opcional)</label>
+            <input
+              type="email"
+              id="input-email"
+              class="form-input"
+              placeholder="tucorreo@ejemplo.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-birth-date" class="form-label">Fecha de Cumpleaños (Opcional)</label>
+            <input type="date" id="input-birth-date" class="form-input" />
+          </div>
+
+          <button type="submit" id="btn-register-submit" class="btn btn-primary">
+            Obtener mi Tarjeta Digital
+          </button>
+        </form>
+      </section>
+
+      <!-- VISTA 2: TARJETA DIGITAL ACTIVA (PASE PWA + QR) -->
+      <section id="view-pass-card" class="hidden" style="display: flex; flex-direction: column; gap: 14px">
+        <article class="loyalty-card">
+          <div class="loyalty-card-top">
+            <div class="brand-header">
+              <div id="card-logo" class="brand-logo">CF</div>
+              <div>
+                <h2 id="card-business-name" class="title-md">Comercio</h2>
+                <p id="card-customer-name" class="text-muted" style="font-size: 0.82rem">Cliente</p>
+              </div>
+            </div>
+            <div class="loyalty-counter">
+              <strong id="card-stamps-counter">0 / 8</strong>
+              <span>Sellos</span>
+            </div>
+          </div>
+
+          <img id="card-strip-img" class="loyalty-strip hidden" alt="Banner del comercio" />
+
+          <div class="loyalty-body">
+            <div class="reward-banner">
+              <small>Tu Premio</small>
+              <p id="card-reward-title">1 Producto Gratis</p>
+            </div>
+
+            <div id="card-stamps-grid" class="stamps-grid"></div>
+
+            <div>
+              <div class="progress-track">
+                <div id="card-progress-fill" class="progress-fill"></div>
+              </div>
+              <p id="card-status-message" class="text-muted" style="margin-top: 8px; font-size: 0.84rem">
+                Acumula sellos en cada visita.
+              </p>
+            </div>
+          </div>
+
+          <div class="qr-section">
+            <div id="card-qr-container" class="qr-box"></div>
+            <span id="card-serial-text" class="serial-code">PASS-0000000000</span>
+            <p class="text-muted" style="font-size: 0.78rem; text-align: center">
+              Muestra este código QR en caja antes de pagar
+            </p>
+          </div>
+        </article>
+
+        <button type="button" id="btn-refresh-pass" class="btn btn-secondary">
+          Actualizar mis Sellos
+        </button>
+
+        <div class="wallet-actions">
+          <button type="button" id="btn-apple-wallet" class="btn btn-secondary" style="font-size: 0.84rem">
+            Apple Wallet
+          </button>
+          <button type="button" id="btn-google-wallet" class="btn btn-secondary" style="font-size: 0.84rem">
+            Google Wallet
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="btn-switch-pass"
+          class="btn"
+          style="background: transparent; color: var(--text-subtle); font-size: 0.82rem; padding: 8px"
+        >
+          Cambiar de teléfono o registrar otra tarjeta
+        </button>
+      </section>
+    </main>
+
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Librería QR local autocontenida -->
+    <script src="./js/libs/qrcode.min.js"></script>
+    <!-- Punto de entrada modular ES6 -->
+    <script type="module" src="./js/entries/app-cliente.js"></script>
+  </body>
+</html>

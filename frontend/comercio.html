@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Panel Comercio y Escáner QR</title>
+
+    <link rel="manifest" href="./manifest-comercio.json" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/comercio.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- VISTA 1: ACCESO POR PIN PARA CAJERO Y ADMINISTRADOR -->
+      <section id="view-staff-login" class="surface-card" style="text-align: center">
+        <span class="badge" style="margin-bottom: 10px">Acceso Personal del Local</span>
+        <h1 class="title-lg">Ingresa tu PIN</h1>
+        <p class="text-muted">Demo: Admin <strong>1234</strong> · Cajero <strong>0000</strong></p>
+
+        <div id="pin-dots-container" class="pin-dots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <div id="pin-keypad-grid" class="pin-keypad">
+          <button type="button" class="pin-key" data-key="1">1</button>
+          <button type="button" class="pin-key" data-key="2">2</button>
+          <button type="button" class="pin-key" data-key="3">3</button>
+          <button type="button" class="pin-key" data-key="4">4</button>
+          <button type="button" class="pin-key" data-key="5">5</button>
+          <button type="button" class="pin-key" data-key="6">6</button>
+          <button type="button" class="pin-key" data-key="7">7</button>
+          <button type="button" class="pin-key" data-key="8">8</button>
+          <button type="button" class="pin-key" data-key="9">9</button>
+          <button type="button" class="pin-key key-action" data-key="clear">Borrar</button>
+          <button type="button" class="pin-key" data-key="0">0</button>
+          <button type="button" class="pin-key key-action" data-key="enter">Entrar</button>
+        </div>
+      </section>
+
+      <!-- VISTA 2: ESPACIO DE TRABAJO (CAJA ESCÁNER + PANEL ADMIN) -->
+      <section id="view-staff-workspace" class="hidden" style="display: flex; flex-direction: column; gap: 14px">
+        <header class="surface-card staff-topbar" style="padding: 14px 16px">
+          <div>
+            <h2 id="workspace-business-name" class="title-md">Mi Comercio</h2>
+            <span id="staff-role-badge" class="badge badge-success" style="margin-top: 4px">Staff</span>
+          </div>
+          <button type="button" id="btn-staff-logout" class="btn btn-danger" style="width: auto; padding: 8px 14px; font-size: 0.82rem">
+            Salir
+          </button>
+        </header>
+
+        <nav class="tab-bar">
+          <button type="button" id="tab-btn-scanner" class="tab-btn active">Escáner Caja</button>
+          <button type="button" id="tab-btn-admin" class="tab-btn hidden">Admin y Marca</button>
+        </nav>
+
+        <!-- SUBPANEL A: ESCÁNER DE CAJERO -->
+        <div id="panel-scanner" class="surface-card" style="display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h3 class="title-md">Escanear Tarjeta de Cliente</h3>
+            <p class="text-muted">Apunta la cámara al QR del cliente o digita su código.</p>
+          </div>
+
+          <div id="qr-reader-viewport" class="scanner-viewport"></div>
+
+          <div style="display: flex; gap: 10px">
+            <button type="button" id="btn-start-camera" class="btn btn-primary">Abrir Cámara QR</button>
+            <button type="button" id="btn-stop-camera" class="btn btn-danger hidden">Apagar Cámara</button>
+          </div>
+
+          <form id="form-manual-serial" style="display: flex; gap: 8px">
+            <input
+              type="text"
+              id="input-manual-serial"
+              class="form-input"
+              placeholder="Código manual (ej. PASS-A1B2C3...)"
+              style="text-transform: uppercase"
+            />
+            <button type="submit" class="btn btn-secondary" style="width: auto; padding: 0 16px">Buscar</button>
+          </form>
+
+          <!-- FICHA DE CLIENTE ESCANEADO -->
+          <div id="scanned-customer-box" class="scanned-customer-box hidden">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+              <div>
+                <h4 id="scan-customer-name" class="title-md">Nombre Cliente</h4>
+                <p id="scan-customer-phone" class="text-muted" style="font-size: 0.82rem">3000000000</p>
+                <span id="scan-serial-code" class="serial-code" style="font-size: 0.75rem">PASS-0000</span>
+              </div>
+              <span id="scan-stamps-badge" class="badge badge-success">0 / 8 sellos</span>
+            </div>
+
+            <p id="scan-status-text" class="text-muted" style="font-size: 0.85rem">Estado del pase</p>
+
+            <div class="stamp-actions-grid">
+              <button type="button" id="btn-add-1-stamp" class="btn btn-success">+1 Sello</button>
+              <button type="button" id="btn-add-2-stamps" class="btn btn-secondary">+2 Sellos</button>
+            </div>
+
+            <button type="button" id="btn-redeem-reward" class="btn btn-primary" disabled>
+              Canjear Premio
+            </button>
+
+            <button
+              type="button"
+              id="btn-close-scanned"
+              class="btn"
+              style="background: transparent; color: var(--text-subtle); font-size: 0.8rem; padding: 6px"
+            >
+              Limpiar y escanear otro cliente
+            </button>
+          </div>
+        </div>
+        <!-- SUBPANEL B: ADMINISTRACIÓN Y MÉTRICAS (SOLO ROL ADMIN) -->
+        <div id="panel-admin" class="hidden" style="display: flex; flex-direction: column; gap: 14px">
+          <section class="surface-card">
+            <h3 class="title-md" style="margin-bottom: 12px">Indicadores de Retención</h3>
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <strong id="kpi-total-customers">0</strong>
+                <span>Clientes inscritos</span>
+              </div>
+              <div class="kpi-card">
+                <strong id="kpi-retention-rate">0%</strong>
+                <span>Tasa de recompra</span>
+              </div>
+              <div class="kpi-card">
+                <strong id="kpi-stamps-issued">0</strong>
+                <span>Sellos entregados</span>
+              </div>
+              <div class="kpi-card">
+                <strong id="kpi-rewards-redeemed">0</strong>
+                <span>Premios canjeados</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="surface-card">
+            <h3 class="title-md" style="margin-bottom: 12px">Personalizar Marca y Premio</h3>
+            <form id="form-admin-business">
+              <div class="form-group">
+                <label for="admin-business-name" class="form-label">Nombre del Comercio</label>
+                <input type="text" id="admin-business-name" class="form-input" required />
+              </div>
+
+              <div class="form-group">
+                <label for="admin-reward-title" class="form-label">Premio al completar tarjeta</label>
+                <input type="text" id="admin-reward-title" class="form-input" required />
+              </div>
+
+              <div class="form-group">
+                <label for="admin-stamps-required" class="form-label">Cantidad de sellos para ganar (2 a 30)</label>
+                <input type="number" id="admin-stamps-required" class="form-input" min="2" max="30" required />
+              </div>
+
+              <div class="color-row" style="margin-bottom: 14px">
+                <div>
+                  <label for="admin-primary-color" class="form-label">Fondo</label>
+                  <input type="color" id="admin-primary-color" class="form-input" />
+                </div>
+                <div>
+                  <label for="admin-secondary-color" class="form-label">Acento</label>
+                  <input type="color" id="admin-secondary-color" class="form-input" />
+                </div>
+                <div>
+                  <label for="admin-text-color" class="form-label">Texto</label>
+                  <input type="color" id="admin-text-color" class="form-input" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="admin-logo-url" class="form-label">URL del Logo (Opcional)</label>
+                <input type="url" id="admin-logo-url" class="form-input" placeholder="https://..." />
+              </div>
+
+              <div class="form-group">
+                <label for="admin-strip-url" class="form-label">URL Imagen Banner (Opcional)</label>
+                <input type="url" id="admin-strip-url" class="form-input" placeholder="https://..." />
+              </div>
+
+              <button type="submit" id="btn-save-business" class="btn btn-primary">
+                Guardar Configuración
+              </button>
+            </form>
+          </section>
+
+          <section class="surface-card">
+            <h3 class="title-md" style="margin-bottom: 12px">Últimos Movimientos en Caja</h3>
+            <div id="admin-tx-list" class="tx-list">
+              <p class="text-muted">Cargando historial...</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Librería de escáner local autocontenida -->
+    <script src="./js/libs/html5-qrcode.min.js"></script>
+    <!-- Punto de entrada modular ES6 -->
+    <script type="module" src="./js/entries/app-comercio.js"></script>
+  </body>
+</html>

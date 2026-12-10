@@ -1,0 +1,183 @@
+/* ============================================================================
+   ARCHIVO: frontend/css/comercio.css (Parte 1/2)
+   DESCRIPCIÓN: Teclado PIN táctil, pestañas de navegación y visor escáner QR
+   ============================================================================ */
+
+/* Pantalla de acceso por PIN */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--text-subtle);
+  background: transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.pin-dot.active {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  transform: scale(1.15);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pin-key {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 16px 0;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.pin-key:active {
+  background: rgba(245, 158, 11, 0.2);
+  transform: scale(0.96);
+}
+
+.pin-key.key-action {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Barra superior y pestañas Cajero / Admin */
+.staff-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.tab-btn.active {
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
+}
+
+/* Visor de cámara QR */
+.scanner-viewport {
+  width: 100%;
+  min-height: 240px;
+  background: #000000;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+/* ============================================================================
+   ARCHIVO: frontend/css/comercio.css (Parte 2/2)
+   DESCRIPCIÓN: Ficha del cliente escaneado, botones de sellos y métricas Admin
+   ============================================================================ */
+
+/* Ficha de cliente escaneado en caja */
+.scanned-customer-box {
+  background: var(--bg-surface-elevated);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stamp-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Cuadrícula de KPIs en Panel Admin */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.kpi-card {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.kpi-card strong {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--brand-secondary);
+  line-height: 1.2;
+}
+
+.kpi-card span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Lista de transacciones recientes */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.tx-delta-earn {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.tx-delta-redeem {
+  color: var(--brand-secondary);
+  font-weight: 700;
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Panel Comercio y Escáner",
+  "short_name": "Caja QR",
+  "description": "Escáner de sellos en caja y panel de administración de fidelización.",
+  "start_url": "/comercio.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090B",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090B'/%3E%3Crect x='110' y='110' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Crect x='287' y='110' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Crect x='110' y='287' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Cpath d='M287 287h45v45h-45zm70 0h45v115h-45zm-70 70h45v45h-45z' fill='%2310B981'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090B'/%3E%3Crect x='110' y='110' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Crect x='287' y='110' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Crect x='110' y='287' width='115' height='115' rx='18' fill='none' stroke='%2310B981' stroke-width='28'/%3E%3Cpath d='M287 287h45v45h-45zm70 0h45v115h-45zm-70 70h45v45h-45z' fill='%2310B981'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

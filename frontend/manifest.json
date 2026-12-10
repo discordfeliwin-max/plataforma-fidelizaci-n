@@ -1,0 +1,25 @@
+{
+  "name": "Mi Tarjeta de Fidelización",
+  "short_name": "Mi Pase",
+  "description": "Acumula sellos en cada visita y desbloquea tus premios gratis.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090B",
+  "theme_color": "#18181B",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181B'/%3E%3Cpath d='M256 96l46 98 108 14-79 75 20 107-95-52-95 52 20-107-79-75 108-14z' fill='%23F59E0B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181B'/%3E%3Cpath d='M256 96l46 98 108 14-79 75 20 107-95-52-95 52 20-107-79-75 108-14z' fill='%23F59E0B'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
